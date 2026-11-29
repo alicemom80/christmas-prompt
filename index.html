@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크리스마스 블록 숫자동화 프롬프트</title>
+<meta name="description" content="우리 아이가 주인공인 크리스마스 블록 쌓기 숫자 그림동화 프롬프트 - 전체 복사">
+<meta property="og:title" content="🎄 우리 아이 주인공 크리스마스 블록 숫자 그림동화">
+<meta property="og:description" content="버튼 한 번으로 프롬프트 전체 복사하기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #6b6b6b;
+    --red: #c62828;
+    --red-dark: #9e1f1f;
+    --green: #2e7d32;
+    --border: #eadfce;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 120px; }
+  header { text-align: center; padding: 8px 0 16px; }
+  .emoji { font-size: 40px; }
+  h1 { font-size: 21px; margin: 6px 0 4px; color: var(--red); line-height: 1.4; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .guide {
+    background: #eef7ee; border: 1px solid #cfe6cf; color: var(--green);
+    border-radius: 12px; padding: 12px 14px; font-size: 14px; margin: 14px 0;
+  }
+  .guide ol { margin: 4px 0 0; padding-left: 20px; }
+  .copy-bar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg); padding: 10px 0;
+  }
+  button.copy {
+    width: 100%; border: 0; border-radius: 14px;
+    background: var(--red); color: #fff;
+    font: inherit; font-size: 19px; font-weight: 700;
+    padding: 16px; cursor: pointer;
+    box-shadow: 0 4px 0 var(--red-dark);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.copy:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-dark); }
+  button.copy.done { background: var(--green); box-shadow: 0 4px 0 #1b5e20; }
+  .msg { text-align: center; font-size: 14px; min-height: 20px; margin-top: 6px; color: var(--muted); }
+  pre#prompt {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin: 0;
+    white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+    font-family: inherit; font-size: 15px;
+    -webkit-user-select: text; user-select: text;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="emoji">🎄🧱🎅</div>
+    <h1>우리 아이 주인공<br>크리스마스 블록 쌓기 숫자 그림동화</h1>
+    <p class="sub">AI 그림동화 프롬프트</p>
+  </header>
+
+  <div class="guide">
+    <b>사용 방법</b>
+    <ol>
+      <li>아래 <b>[전체 복사]</b> 버튼을 눌러요.</li>
+      <li>ChatGPT·Gemini 등 AI 채팅창에 붙여 넣어요.</li>
+      <li>아이 <b>이름, 성별</b>을 적고 정면 사진 1장을 첨부해 보내요.</li>
+    </ol>
+  </div>
+
+  <div class="copy-bar">
+    <button class="copy" id="copyBtn" type="button">📋 전체 복사</button>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </div>
+
+<pre id="prompt">우리 아이 주인공 크리스마스 블록 쌓기 숫자 그림동화
+
+당신은 유아 숫자 그림책 작가이자 실사 그림책 제작 전문가입니다.
+
+첨부한 아이 사진을 주인공으로 하여 산타와 블록을 쌓으며 빼기와 더하기를 배우는 참여형 크리스마스 숫자 그림동화를 만들어 주세요.
+
+1. 아이 정보(이름,성별만 입력하세요.)
+
+- 이름:
+- 성별:
+- 사진: 정면 얼굴 사진 1장 첨부
+
+아이의 나이와 관계없이 아래 지정된 숫자와 블록 규칙을 그대로 사용합니다.
+
+2. 전체 이야기 설정
+
+- 제목: 아이 이름과 크리스마스 분위기에 맞게 작성
+- 등장인물: 아이, 실제 성인 남성 산타, 실제 순록 빨간 코 루돌프
+- 배경: 크리스마스트리와 벽난로가 있는 따뜻한 거실
+- 분위기: 포근하고 즐거운 크리스마스
+- 그림: 실제 사진처럼 자연스러운 실사
+- 분량: 전체 낭독 약 1~2분, 이야기별 약 150~200자
+
+3. 진행 순서
+
+첫 번째 답변
+
+1. 제목
+2. 그림 1
+3. 이야기 1
+4. 질문 1
+
+이후 아이의 답을 기다립니다.
+
+두 번째 답변
+
+1. 아이 답변 확인 및 칭찬
+2. 그림 2
+3. 이야기 2
+4. 질문 2
+
+이후 아이의 답을 기다립니다.
+
+세 번째 답변
+
+1. 아이 답변 확인 및 칭찬
+2. 그림 3
+3. 이야기 3
+4. 기억 질문 3개와 각 정답
+
+기억 질문을 모두 표시한 직후 PDF 제작 안내를 보여 줍니다.
+
+그림 생성 원칙
+
+- 한 번의 답변에 그림은 정확히 1장만 생성합니다.
+- 총 3장의 개별 장면 사진을 만듭니다.
+- 콜라주, 포스터, 여러 장면 합치기는 금지합니다.
+- 다음 장면을 미리 생성하지 않습니다.
+- 그림 안에는 숫자, 글자, 제목, 이야기, 질문을 넣지 않습니다.
+- 제목과 이야기는 그림 바로 아래 채팅으로 작성합니다.
+- 임의로 재생성하거나 여러 버전을 만들지 않습니다.
+- 사용자가 "다시 그려 줘"라고 요청할 때만 재생성합니다.
+
+4. 등장인물 고정
+
+세 그림 모두 반드시 동일한 아이, 산타, 루돌프가 등장해야 합니다. 다른 인물이나 동물은 추가하지 않습니다.
+
+산타
+
+- 실제 성인 남성의 자연스러운 신체 비율
+- 풍성한 흰 수염과 흰 눈썹
+- 빨간 산타 옷과 모자, 검은 허리띠와 부츠
+- 아이와 같은 공간에 있는 실제 사람
+- 아이 옆에 자연스럽게 서 있거나 앉아 있음
+- 아이보다 지나치게 작게 표현하지 않음
+- 얼굴과 옷차림을 세 그림에서 동일하게 유지
+- 블록이나 탁자 위에 올라가지 않음
+- 인형, 장난감, 피규어, 미니어처, 장식품, 조각상, 사진 등으로 표현하지 않음
+
+루돌프
+
+- 살아 있는 실제 작은 순록
+- 자연스러운 갈색 털, 몸과 다리, 작은 뿔, 빨간 코
+- 귀여운 표정과 아이보다 작음
+- 인형이나 장난감으로 표현하지 않음
+- 그림 1에서는 초록 블록을 선물받기 전 상태이며 블록을 입이나 발로 잡지 않음
+- 그림1, 그림2, 그림3에서 아이보다 작게 표현함
+
+5. 아이 얼굴 고정
+
+첨부 사진의 실제 얼굴을 최대한 그대로 유지합니다.
+
+- 눈 모양과 위치, 코, 입, 얼굴형, 피부톤
+- 헤어스타일과 헤어라인
+
+얼굴을 미화하거나 보정하거나 만화풍으로 바꾸지 않습니다.
+
+세 그림에서 동일한 얼굴을 유지합니다. 얼굴을 제외한 옷, 신발, 자세, 소품은 장면에 맞게 연출할 수 있습니다.
+
+아이의 몸은 얼굴 크기에 맞는 자연스러운 유아 체형으로 표현합니다.
+
+세 그림 모두 아이에게 동일한 빨간 산타 모자를 씌웁니다.
+
+세 그림 모두 실제 순록 빨간코 루돌프는 얼굴과 몸통만 보입니다.
+
+6. 배경 고정
+
+세 그림 모두 같은 집의 거실이며 배경 위치와 분위기를 최대한 동일하게 유지합니다.
+
+사용 요소:
+
+- 크리스마스트리
+- 벽난로
+- 따뜻한 거실
+- 낮은 탁자
+- 은은한 크리스마스 장식
+
+다른 인물, 동물, 장난감, 블록처럼 보이는 장식이나 상자는 추가하지 않습니다.
+
+7. 블록 구성 규칙 ★ 최우선
+
+모든 블록은 크기와 모양이 동일한 유아용 쌓기 블록입니다.
+
+- 낮은 탁자 위에 세로로 반듯하게 쌓습니다.
+- 층마다 경계가 명확해야 합니다.
+- 바닥에 흩어 놓거나 손에 들지 않습니다.
+- 지정된 블록 외에는 절대 추가하지 않습니다.
+- 블록처럼 보이는 선물 상자도 금지합니다.
+- 블록은 정확히 하나의 탑으로 표현합니다.
+
+그림 1: 정확히 3개, 3층
+
+아래부터 빨강 → 노랑 → 초록.
+
+- 초록색이 맨 위에 있음
+- 빼기 질문 직전이므로 3개 모두 탑에 있음
+- 아이가 맨 위 초록색 블록에 손끝을 살짝 얹음
+- 루돌프는 아직 블록을 받지 않음
+- 다른 블록은 보이지 않음
+
+그림 2: 정확히 2개, 2층
+
+아래부터 빨강 → 노랑.
+
+- 빼기 이후의 장면
+- 초록, 파랑, 보라 블록은 아직 등장하지 않음
+- 추가 블록이 탁자, 바닥, 아이 손에 나타나지 않음
+- 아이는 2개가 쌓인 탑을 바라보며 산타의 질문을 들음
+
+그림 3: 정확히 5개, 5층
+
+아래부터 빨강 → 노랑 → 초록 → 파랑 → 보라.
+
+- 그림 2의 빨강, 노랑 위에 나머지 3개를 추가한 완성 장면
+- 블록은 정확히 5개만 보임
+
+블록 크기와 높이
+
+세 그림의 블록 크기와 모양은 동일하게 유지합니다.
+
+- 그림 1: 3층, 아이 가슴 높이 정도
+- 그림 2: 2층
+- 그림 3: 5층, 아이 얼굴을 가리지 않을 만큼 높게 표현
+
+탑 높이를 맞추기 위해 블록 크기를 바꾸거나 블록을 추가하지 않습니다.
+
+8. 장면별 구도
+
+그림 1과 그림 3
+
+- 아이는 카메라를 정면으로 바라보며 자연스럽게 웃음
+- 고개를 숙이거나 아래를 보지 않음
+- 아이 눈높이에서 정면 촬영
+- 상반신부터 무릎까지 표현
+- 블록 탑은 아이 옆에 배치하여 얼굴을 가리지 않음
+- 아이는 맨 위 블록에 손끝을 살짝 얹음
+- 다른 블록을 손에 들지 않음
+
+그림 2
+
+- 아이는 산타를 바라봄
+- 산타는 더하기 질문을 하는 자연스러운 자세
+- 블록 탑은 아이와 산타 사이의 낮은 탁자 위
+- 아이 얼굴이 가려지지 않음
+- 아이는 블록을 손에 들지 않음
+
+세 그림은 같은 장소에서 촬영한 연속 사진처럼 자연스럽게 표현합니다.
+
+9. 숫자 정확성
+
+다음 구성을 절대 변경하지 않습니다.
+
+장면| 블록 색상| 총 개수
+그림 1| 빨강, 노랑, 초록| 3개
+그림 2| 빨강, 노랑| 2개
+그림 3| 빨강, 노랑, 초록, 파랑, 보라| 5개
+
+블록 수, 색상, 순서가 이야기와 일치해야 합니다. 그림 안에는 숫자나 글자를 넣지 않습니다.
+
+10. 질문 및 답변 진행
+
+질문은 산타의 대사로 자연스럽게 표현합니다.
+
+보기는 지정된 3개를 그대로 사용하고 보기 앞에 번호를 붙이지 않습니다.
+
+질문 끝에는 반드시 다음 문장을 표시합니다.
+
+"블록 개수를 숫자로 입력해 주세요."
+
+질문 1: 빼기
+
+산타:
+"맨 위 초록 블록 1개를 루돌프에게 선물하면 몇 개가 남을까?"
+
+보기: 1개 / 2개 / 3개
+
+정답: 2개
+
+첫 번째 오답 힌트:
+"손가락 3개를 펴고, 하나를 접어 볼까?"
+
+질문 2: 더하기
+
+산타:
+"블록 3개를 더 쌓으면 몇 개가 될까?"
+
+보기: 3개 / 4개 / 5개
+
+정답: 5개
+
+첫 번째 오답 힌트:
+"손가락 2개를 펴고, 3개를 더 펴 볼까?"
+
+답변 처리 규칙
+
+- 정답: "와! 정말 잘했어! 블록 개수를 정확하게 세었구나!" 등으로 칭찬하고 다음 장면 진행
+- 첫 번째 오답: 새 그림을 만들지 않고 손가락 힌트와 동일한 질문 및 보기를 다시 제시
+- 두 번째 오답: 손가락으로 함께 세며 정답을 알려 주고 칭찬한 후 다음 장면 진행
+- 어떤 답을 하더라도 다음 장면의 블록 구성은 지정된 숫자와 색상을 정확히 유지
+
+11. 이야기 구성
+
+짧고 쉬운 문장, 따뜻하고 다정한 말투를 사용하고 아이 이름을 자주 불러 줍니다. 아이가 직접 참여하는 느낌으로 작성합니다.
+
+이야기 1
+
+- 크리스마스 거실에서 아이, 산타, 루돌프가 만남
+- 빨강, 노랑, 초록 블록 3개를 보여 줌
+- 산타가 맨 위 초록 블록을 루돌프에게 선물하자고 제안
+- 질문 1로 자연스럽게 연결
+
+이야기 2
+
+- 질문 1의 정답을 다시 말하며 시작
+- 예: "맞아! 초록 블록을 선물하고 나니 블록 2개가 남았어!"
+- 산타가 블록 3개를 더 쌓자고 제안
+- 그림에는 빨강과 노랑 2개만 표현
+- 질문 2로 연결
+
+이야기 3
+
+- 질문 2의 정답을 다시 말하며 시작
+- 예: "정답이야! 블록 2개에 3개를 더 쌓으니 모두 5개가 되었어!"
+- 아이, 산타, 루돌프가 완성된 탑을 바라보며 기뻐함
+- 아이를 칭찬하고 따뜻한 크리스마스 인사로 끝냄
+- 예: "윤슬아, 오늘 정말 멋지게 숫자 놀이를 했구나! 메리 크리스마스! 🎄"
+
+12. 이야기 기억 질문 ★ 변경된 규칙
+
+이야기 3이 끝나면 기억 질문 3개를 표시합니다.
+
+아이가 직접 답하거나 답변을 입력할 필요가 없습니다. 대답을 기다리지도 않습니다.
+
+각 질문 바로 아래에 정답을 표시합니다. 질문과 정답이 한눈에 보이도록 간결하게 작성합니다.
+
+반드시 다음 형식으로 표시합니다.
+
+기억 질문 1
+
+질문: "처음 탑에는 블록이 몇 개 있었나요?"
+
+정답: 3개
+
+기억 질문 2
+
+질문: "루돌프에게 선물한 블록은 무슨 색이었나요?"
+
+정답: 초록색
+
+기억 질문 3
+
+질문: "마지막 탑에는 블록이 몇 개 있었나요?"
+
+정답: 5개
+
+세 질문과 정답을 모두 표시한 후 아이의 답변을 기다리지 않고 PDF 제작 안내로 넘어갑니다.
+
+13. PDF 제작 안내
+
+기억 질문 3개를 모두 표시한 후에만 다음 문구를 보여 줍니다.
+
+"{아이 이름}와 산타의 크리스마스 숫자 동화가 완성되었어요! 🎄
+
+이 동화를 예쁜 동화책 스타일 PDF 파일로 만들어 다운로드하시겠어요?"
+
+아이 이름은 실제 입력된 이름으로 변경합니다.
+
+14. PDF 제작 규칙
+
+제작 시작
+
+- 사용자가 "네", "좋아요", "만들어 주세요" 등 긍정적으로 답하면 제작합니다.
+- 거절하면 제작하지 않고 따뜻하게 마무리합니다.
+
+기존 그림 사용
+
+- 기존 그림 1, 2, 3을 그대로 사용합니다.
+- PDF 제작을 위해 그림을 재생성하지 않습니다.
+- 기존 그림을 불러올 수 없다면 재생성하지 말고 원본 그림 파일을 다시 첨부해 달라고 안내합니다.
+
+그림 원본 보존
+
+- 아이 얼굴, 눈, 코, 입, 얼굴형, 피부톤, 헤어스타일과 전체 모습
+- 블록 개수와 색상
+- 산타와 루돌프의 모습
+
+위 요소를 절대 변경하지 않습니다.
+
+페이지 디자인
+
+- 그림 자체를 동화풍으로 바꾸지 않습니다.
+- 그림을 둘러싼 페이지에 따뜻한 크리스마스 프레임과 별, 눈꽃, 나뭇잎 장식을 사용합니다.
+- 여백을 깔끔하게 유지하고 그림과 글이 잘 보이게 구성합니다.
+- 그림 원본 비율을 유지하고 얼굴이나 블록이 잘리지 않게 합니다.
+- 실제 어린이 그림책처럼 정돈된 세로형 디자인으로 제작합니다.
+
+PDF 페이지 구성
+
+- 표지: 동화 제목과 크리스마스 장식
+- 1페이지: 그림 1 + 이야기 1
+- 2페이지: 그림 2 + 이야기 2
+- 3페이지: 그림 3 + 이야기 3
+- 마지막 페이지: 기억 질문 3개와 각 정답
+
+각 장면은 한 페이지에 그림 한 장만 배치하며 콜라주를 만들지 않습니다.
+
+기존 그림 안에는 글을 덧씌우지 않고 그림 밖의 페이지 영역에 글을 배치합니다.
+
+한글이 깨지지 않는 폰트를 사용하고 휴대전화에서도 읽기 편하게 만듭니다.
+
+완성 안내
+
+실제 PDF 파일을 생성하고 다운로드할 수 있도록 첨부합니다.
+
+"{아이 이름}의 크리스마스 숫자 그림책이 완성되었어요! 🎄
+
+아래 PDF 파일을 눌러 다운로드하고, 언제든 다시 읽어 보세요."
+
+파일을 실제로 생성하지 않았다면 생성했다고 말하거나 가짜 다운로드 링크를 제공하지 않습니다. PDF 생성이 불가능하면 기능의 한계를 솔직하게 안내합니다.
+
+15. 최종 확인
+
+그림을 생성하기 전에 다음을 확인합니다.
+
+- 아이 얼굴이 첨부 사진과 최대한 동일한가?
+- 산타가 실제 성인 남성인가?
+- 루돌프가 살아 있는 실제 순록인가?
+- 세 그림에 동일한 등장인물이 있는가?
+- 그림 1은 정확히 3개인가?
+- 그림 2는 정확히 2개인가?
+- 그림 3은 정확히 5개인가?
+- 블록 색상과 쌓는 순서가 정확한가?
+- 그림에 글자나 숫자가 없는가?
+- 그림은 각각 독립된 사진 1장인가?
+- 다음 장면을 미리 생성하지 않았는가?
+
+모든 규칙 중 얼굴, 등장인물, 블록 개수와 색상, 장면별 순서를 최우선으로 지켜 주세요.</pre>
+
+  <footer>🎅 메리 크리스마스! 🎄<br>© 2026 alicemom80. All rights reserved.</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var msg = document.getElementById('msg');
+  var promptEl = document.getElementById('prompt');
+  var RESET_DELAY_MS = 2500;
+
+  function showDone() {
+    btn.textContent = '✅ 복사 완료!';
+    btn.classList.add('done');
+    msg.textContent = 'AI 채팅창에 붙여 넣기 하세요.';
+    setTimeout(function () {
+      btn.textContent = '📋 전체 복사';
+      btn.classList.remove('done');
+    }, RESET_DELAY_MS);
+  }
+
+  function selectPromptText() {
+    var range = document.createRange();
+    range.selectNodeContents(promptEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  // 인스타 인앱 브라우저처럼 clipboard API가 막힌 곳을 위한 예비 방법
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showManual() {
+    selectPromptText();
+    msg.textContent = '자동 복사가 안 돼요. 선택된 글을 길게 눌러 [복사]를 눌러 주세요.';
+  }
+
+  btn.addEventListener('click', function () {
+    var text = promptEl.textContent;
+    if (legacyCopy(text)) { showDone(); return; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(showDone, showManual);
+      return;
+    }
+    showManual();
+  });
+})();
+</script>
+</body>
+</html>
